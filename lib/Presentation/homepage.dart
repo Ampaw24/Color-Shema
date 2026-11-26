@@ -103,7 +103,7 @@ class _HomePageState extends State<HomePage> {
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
-                        color: Color.fromARGB(255, 0, 0, 0).withOpacity(0.5),
+                        color: Color.fromARGB(255, 0, 0, 0).withValues(alpha: 0.5),
                         spreadRadius: 1,
                         blurRadius: 10,
                         offset: Offset(0, 5),
@@ -141,7 +141,7 @@ class _HomePageState extends State<HomePage> {
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(
                                         width: 1, color: Colors.white))),
-                            value: selectedItem,
+                            initialValue: selectedItem,
                             elevation: 3,
                             items: getDropdownData(),
                             onChanged: (value) {

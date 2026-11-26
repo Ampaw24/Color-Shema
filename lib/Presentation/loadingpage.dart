@@ -1,4 +1,4 @@
-import 'package:colorschema/Presentation/resultsScreen.dart';
+import 'package:colorschema/Presentation/results_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
@@ -13,29 +13,29 @@ class LoadingPage extends StatefulWidget {
 }
 
 class _LoadingPageState extends State<LoadingPage> {
-  void loadData() async {
+  Future<void> loadData() async {
     try {
       NetworkHelper helper = NetworkHelper(
           url:
               "https://www.thecolorapi.com/scheme?hex=${widget.colorcode}&count=3&mode=${(widget.mode).toLowerCase()}");
       var colorData = await helper.getData();
+      if (!mounted) return;
       Navigator.of(context).push(MaterialPageRoute(builder: (context) {
         return ResultPage(
           colorResult: colorData,
         );
       }));
-      print(widget.colorcode);
-      print((widget.mode).toLowerCase());
     } catch (e) {
-      print("Failed to load data $e");
+      debugPrint("Failed to load data $e");
+      if (!mounted) return;
       Navigator.pop(context);
     }
   }
 
   @override
   void initState() {
-    loadData();
     super.initState();
+    loadData();
   }
 
   @override

@@ -5,23 +5,19 @@ import 'package:colorschema/widget/shadowedcontainer.dart';
 
 class ResultPage extends StatefulWidget {
   const ResultPage({super.key, required this.colorResult});
-  final colorResult;
+  final dynamic colorResult;
   @override
   State<ResultPage> createState() => _ResultPageState();
 }
 
 class _ResultPageState extends State<ResultPage> {
-  var red1, red2, red3, green1, green2, green3, blue1, blue2, blue3;
+  late int red1, red2, red3, green1, green2, green3, blue1, blue2, blue3;
   String? code1, code2, code3;
-  // var  code1, code2, code3;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     updateUi(widget.colorResult);
-
-    print(widget.colorResult);
   }
 
   void updateUi(dynamic data) {
@@ -117,7 +113,7 @@ class _ResultPageState extends State<ResultPage> {
                   borderRadius: BorderRadius.circular(26),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.5),
+                      color: Colors.grey.withValues(alpha: 0.5),
                       spreadRadius: 1,
                       blurRadius: 10,
                       offset: Offset(0, 3),

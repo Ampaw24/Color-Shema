@@ -1,16 +1,24 @@
-# colorschema
+# Color Schema
 
-A new Flutter project.
+A Flutter app that generates color schemes from a hex code using [The Color API](https://www.thecolorapi.com/).
 
-## Getting Started
+## Requirements
 
-This project is a starting point for a Flutter application.
+- Flutter 3.35+ (Dart 3.9+) — developed on Flutter 3.47 / Dart 3.13
+- Android: JDK 17, Android Gradle Plugin 9.1, Kotlin 2.4, Gradle 9.3
+- iOS: Xcode with iOS 15.0+ deployment target
 
-A few resources to get you started if this is your first Flutter project:
+## Getting started
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```sh
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Useful commands
+
+```sh
+flutter analyze             # static analysis
+flutter test                # widget tests
+dart run flutter_launcher_icons   # regenerate app icons from assets/icon/icon.png
+```

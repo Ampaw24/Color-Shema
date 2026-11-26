@@ -15,7 +15,7 @@ class ShadowedCard extends StatelessWidget {
     required this.code2,
     required this.code3,
   });
-  final red1, red2, red3, green1, green2, green3, blue1, blue2, blue3;
+  final int red1, red2, red3, green1, green2, green3, blue1, blue2, blue3;
   final String? code1, code2, code3;
 
   @override
@@ -27,7 +27,7 @@ class ShadowedCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color.fromARGB(255, 27, 27, 27).withOpacity(0.5),
+            color: const Color.fromARGB(255, 27, 27, 27).withValues(alpha: 0.5),
             spreadRadius: 1,
             blurRadius: 10,
             offset: const Offset(0, 3),
@@ -71,7 +71,7 @@ class ShadowedCard extends StatelessWidget {
                 decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
-                        color: const Color.fromARGB(255, 27, 27, 27).withOpacity(0.5),
+                        color: const Color.fromARGB(255, 27, 27, 27).withValues(alpha: 0.5),
                         spreadRadius: 1,
                         blurRadius: 10,
                         offset: const Offset(0, 3),
@@ -103,7 +103,7 @@ class ShadowedCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: const Color.fromARGB(255, 27, 27, 27).withOpacity(0.5),
+                      color: const Color.fromARGB(255, 27, 27, 27).withValues(alpha: 0.5),
                       spreadRadius: 1,
                       blurRadius: 10,
                       offset: const Offset(0, 3),
@@ -136,7 +136,7 @@ class ShadowedCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: const Color.fromARGB(255, 27, 27, 27).withOpacity(0.5),
+                      color: const Color.fromARGB(255, 27, 27, 27).withValues(alpha: 0.5),
                       spreadRadius: 1,
                       blurRadius: 10,
                       offset: const Offset(0, 3),

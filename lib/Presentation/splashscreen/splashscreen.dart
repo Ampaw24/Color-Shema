@@ -17,17 +17,22 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  Timer? _timer;
+
   @override
   void initState() {
-    loadUp();
     super.initState();
+    _timer = Timer(const Duration(seconds: 6), onDoneLoading);
   }
 
-  Future<Timer> loadUp() async {
-    return Timer(Duration(seconds: 6), onDoneLoading);
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   void onDoneLoading() {
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => LoginPage()),
     );

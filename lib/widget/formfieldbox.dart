@@ -22,7 +22,7 @@ class FormFieldBox extends StatelessWidget {
   final bool showtxt;
   final VoidCallback? postAction;
   final MyCallback? onChangedAction;
-  final controller;
+  final TextEditingController? controller;
   @override
   Widget build(BuildContext context) {
     return Container(

@@ -12,6 +12,14 @@ analyzer:
     non_constant_identifier_names: ignore
     constant_identifier_names: ignore
     camel_case_types: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 include: package:flutter_lints/flutter.yaml
 
 linter:

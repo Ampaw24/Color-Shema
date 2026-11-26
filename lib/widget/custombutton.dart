@@ -12,7 +12,7 @@ class CustomButton1 extends StatelessWidget {
     required this.onpressed
   });
   final Color btnColor;
-  final buttonText;
+  final String buttonText;
   final double width, height;
   final VoidCallback onpressed;
 
