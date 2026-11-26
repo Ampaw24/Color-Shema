@@ -5,6 +5,7 @@ import 'Presentation/splashscreen/splashscreen.dart';
 void main() {
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   // This widget is the root of your application.
@@ -14,9 +15,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Color Schema',
-     theme:AppTheme.lightTheme,
+      theme: AppTheme.lightTheme,
       home: const SplashScreen(),
     );
   }
 }
-

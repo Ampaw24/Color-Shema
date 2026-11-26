@@ -10,22 +10,19 @@ class AppTheme {
         filled: true,
         fillColor: PRIMARY.withValues(alpha: 0.05),
         hintStyle: kHintText,
-           focusedBorder: OutlineInputBorder(
+        focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
-          borderSide: BorderSide(
-            color: PRIMARY,
-            width: 2.0,
-          ),
+          borderSide: BorderSide(color: PRIMARY, width: 2.0),
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8.0),
-          borderSide: BorderSide(
-            color: PRIMARY.withValues(alpha: 0.05),
-          ),
+          borderSide: BorderSide(color: PRIMARY.withValues(alpha: 0.05)),
         ),
-     
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 12.0,
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

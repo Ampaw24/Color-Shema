@@ -6,11 +6,12 @@ class NetworkHelper {
   final String url;
 
   Future<dynamic> getData() async {
-    http.Response response = await http.get(Uri.parse(url));
+    http.Response response = await http
+        .get(Uri.parse(url))
+        .timeout(const Duration(seconds: 15));
     if (response.statusCode == 200) {
       var data = response.body;
-    return  jsonDecode(data);
-    
+      return jsonDecode(data);
     } else {
       throw Exception("Failed to Load Data \n ${response.statusCode}");
     }

@@ -177,8 +177,7 @@ class _PaletteShowcaseCardState extends State<PaletteShowcaseCard> {
   void _cyclePalette() {
     HapticFeedback.selectionClick();
     setState(() {
-      _activePaletteIndex =
-          (_activePaletteIndex + 1) % _presetPalettes.length;
+      _activePaletteIndex = (_activePaletteIndex + 1) % _presetPalettes.length;
     });
   }
 
@@ -196,10 +195,7 @@ class _PaletteShowcaseCardState extends State<PaletteShowcaseCard> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: const Color(0xFFE2E8F0),
-            width: 1.2,
-          ),
+          border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
           boxShadow: [
             BoxShadow(
               color: PRIMARY.withValues(alpha: 0.06),
@@ -213,37 +209,49 @@ class _PaletteShowcaseCardState extends State<PaletteShowcaseCard> {
           children: [
             Row(
               children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: PRIMARY.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: const BoxDecoration(
-                          color: SECONDARY,
-                          shape: BoxShape.circle,
-                        ),
+                // Flexible lets long titles ellipsize instead of overflowing.
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        title,
-                        style: GoogleFonts.inter(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: PRIMARY,
-                        ),
+                      decoration: BoxDecoration(
+                        color: PRIMARY.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                    ],
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 7,
+                            height: 7,
+                            decoration: const BoxDecoration(
+                              color: SECONDARY,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: PRIMARY,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 12),
                 Text(
                   'Tap to shuffle',
                   style: GoogleFonts.inter(
@@ -253,11 +261,7 @@ class _PaletteShowcaseCardState extends State<PaletteShowcaseCard> {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(
-                  Icons.sync_rounded,
-                  size: 14,
-                  color: Colors.grey.shade500,
-                ),
+                Icon(Icons.sync_rounded, size: 14, color: Colors.grey.shade500),
               ],
             ),
             const SizedBox(height: 14),

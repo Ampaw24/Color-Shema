@@ -16,6 +16,7 @@ const SOCIAL_APPLE_BUTTON = 'Continue with Apple';
 const SOCIAL_FACEBOOK_BUTTON = 'Continue with Facebook';
 const SOCIAL_GUEST_BUTTON = 'Explore as Guest';
 const SOCIAL_DIVIDER_TEXT = 'or explore palettes first';
-const SOCIAL_SECURITY_BADGE = 'Fast & secure authentication • No password required';
+const SOCIAL_SECURITY_BADGE =
+    'Fast & secure authentication • No password required';
 const SOCIAL_TERMS_TEXT =
     'By continuing, you agree to our Terms of Service & Privacy Policy.';

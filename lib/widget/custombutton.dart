@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
 class CustomButton1 extends StatelessWidget {
   const CustomButton1({
     super.key,
@@ -9,7 +8,7 @@ class CustomButton1 extends StatelessWidget {
     this.width = 296,
     this.height = 64,
     this.btnColor = const Color(0xff142831),
-    required this.onpressed
+    required this.onpressed,
   });
   final Color btnColor;
   final String buttonText;
@@ -25,13 +24,10 @@ class CustomButton1 extends StatelessWidget {
         width: 296,
         height: 64,
         decoration: BoxDecoration(
-            color: btnColor, borderRadius: BorderRadius.circular(20)),
-        child: Center(
-          child: Text(
-            buttonText,
-            style: GoogleFonts.poppins(),
-          ),
+          color: btnColor,
+          borderRadius: BorderRadius.circular(20),
         ),
+        child: Center(child: Text(buttonText, style: GoogleFonts.poppins())),
       ),
     );
   }

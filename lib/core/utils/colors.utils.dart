@@ -7,3 +7,8 @@ const BACKGROUND1 = Color(0XffF9F9F9);
 const CARDWHITE = Color(0xffD9D9D9);
 const FORMFIELDWHITE = Color(0xffEEE6E6);
 
+// Shared surface tokens for the modern screens.
+const SURFACE = Color(0xFFFAFAFC);
+const BORDER = Color(0xFFE2E8F0);
+const MUTED = Color(0xFF64748B);
+const INK = Color(0xFF1E293B);

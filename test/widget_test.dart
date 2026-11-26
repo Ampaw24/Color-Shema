@@ -15,8 +15,9 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
-  testWidgets('App boots to the splash screen, then shows login',
-      (WidgetTester tester) async {
+  testWidgets('App boots to the splash screen, then shows login', (
+    WidgetTester tester,
+  ) async {
     // Use a typical phone viewport (iPhone 14: 390x844 @3x).
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
@@ -30,8 +31,9 @@ void main() {
     expect(find.byType(LoginPage), findsOneWidget);
   });
 
-  testWidgets('LoginPage contains social logins only and NO text fields',
-      (WidgetTester tester) async {
+  testWidgets('LoginPage contains social logins only and NO text fields', (
+    WidgetTester tester,
+  ) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
@@ -52,23 +54,25 @@ void main() {
     expect(find.byType(PaletteShowcaseCard), findsOneWidget);
   });
 
-  testWidgets('Tapping a social button initiates login and navigates to HomePage',
-      (WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3.0;
-    addTearDown(tester.view.reset);
+  testWidgets(
+    'Tapping a social button initiates login and navigates to HomePage',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-    // Tap the Guest social button
-    await tester.tap(find.text(SOCIAL_GUEST_BUTTON));
-    await tester.pump();
+      // Tap the Guest social button
+      await tester.tap(find.text(SOCIAL_GUEST_BUTTON));
+      await tester.pump();
 
-    // Settle async authentication delay and navigation animation
-    await tester.pump(const Duration(milliseconds: 700));
-    await tester.pumpAndSettle();
+      // Settle async authentication delay and navigation animation
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.pumpAndSettle();
 
-    // Verify navigated to HomePage
-    expect(find.byType(HomePage), findsOneWidget);
-  });
+      // Verify navigated to HomePage
+      expect(find.byType(HomePage), findsOneWidget);
+    },
+  );
 }

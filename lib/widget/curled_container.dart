@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
 class CurledContainer extends StatelessWidget {
-  const CurledContainer(
-      {super.key,
-      required this.color,
-      required this.boxwidth,
-      required this.boxheight,
-      required this.child,
-      this.topright = 0,
-      this.topleft = 0,
-      this.bottomright = 0,
-      this.bottomleft = 0});
+  const CurledContainer({
+    super.key,
+    required this.color,
+    required this.boxwidth,
+    required this.boxheight,
+    required this.child,
+    this.topright = 0,
+    this.topleft = 0,
+    this.bottomright = 0,
+    this.bottomleft = 0,
+  });
   final double boxwidth, boxheight, topright, topleft, bottomright, bottomleft;
   final Color color;
   final Widget child;
@@ -22,7 +23,7 @@ class CurledContainer extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: const Color.fromARGB(255, 0, 0, 0).withValues(alpha:0.5),
+            color: const Color.fromARGB(255, 0, 0, 0).withValues(alpha: 0.5),
             spreadRadius: 1,
             blurRadius: 10,
             offset: const Offset(0, 5),
@@ -36,7 +37,7 @@ class CurledContainer extends StatelessWidget {
         ),
         color: color,
       ),
-      child:child,
+      child: child,
     );
   }
 }

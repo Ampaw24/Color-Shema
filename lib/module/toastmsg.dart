@@ -1,4 +1,1 @@
-class ToastMsg {
-  
-  
-}
+class ToastMsg {}

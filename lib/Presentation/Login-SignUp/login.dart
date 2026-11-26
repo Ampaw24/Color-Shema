@@ -38,9 +38,7 @@ class _LoginPageState extends State<LoginPage> {
         backgroundColor: PRIMARY,
         elevation: 6,
         margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         content: Row(
           children: [
             Container(
